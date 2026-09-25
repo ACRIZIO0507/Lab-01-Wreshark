@@ -38,3 +38,16 @@ Essa sequência demonstra o estabelecimento da conexão TCP entre o cliente e o 
 ### Evidência
 
 ![TCP Three-Way Handshake](evidencias/tcp-handshake.png)
+
+
+## 🔎 Análise ARP
+
+Durante a captura, foi identificado tráfego ARP utilizado para realizar a resolução de endereços na rede local.
+
+O ARP permite descobrir o endereço MAC associado a um determinado endereço IP, possibilitando a comunicação entre dispositivos dentro da rede local.
+
+Na captura, foi identificada uma mensagem ARP do tipo **Request**, utilizada para solicitar a identificação do dispositivo associado ao endereço IP analisado.
+
+### Evidência
+
+![Tráfego ARP](evidencias/arp.png)
