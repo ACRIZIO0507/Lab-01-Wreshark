@@ -51,3 +51,16 @@ Na captura, foi identificada uma mensagem ARP do tipo **Request**, utilizada par
 ### Evidência
 
 ![Tráfego ARP](evidencias/arp.png)
+
+
+## 🔗 Análise UDP
+
+Durante a captura de tráfego, foi identificado um pacote utilizando o protocolo UDP.
+
+O pacote analisado utilizou a porta de origem `443` e a porta de destino `58316`.
+
+Diferentemente do TCP, o UDP não estabelece uma conexão por meio de um Three-Way Handshake. Ele realiza o envio de datagramas sem estabelecer previamente uma conexão.
+
+### Evidência
+
+![Tráfego UDP](evidencias/udp.png)
