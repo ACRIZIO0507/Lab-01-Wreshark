@@ -88,6 +88,11 @@ Exemplo observado:
 
 **ARP Reply:** é a resposta enviada pelo dispositivo que possui o endereço IP solicitado, informando seu endereço MAC.
 
+Exemplo observado:
+
+`192.168.229.155 is at 30:f6:ef:5d:b9:70`
+
+
 ### Evidência
 
 ![Evidência da análise ARP](evidencias/arp.png)
