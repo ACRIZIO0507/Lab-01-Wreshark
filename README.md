@@ -29,44 +29,95 @@ A análise permitiu observar na prática como o DNS realiza a resolução de um 
 
 ## 🔗 Análise TCP — Three-Way Handshake
 
-Durante a análise do tráfego TCP, foi identificado o processo de estabelecimento de uma conexão utilizando o Three-Way Handshake.
+### O que é TCP?
 
-A comunicação analisada ocorreu entre o endereço `192.168.15.8` e o endereço `162.159.135.234`, utilizando a porta `443` no servidor e a porta `22177` no cliente.
+O TCP (Transmission Control Protocol) é um protocolo orientado à conexão. Antes da transmissão dos dados, cliente e servidor estabelecem uma conexão utilizando o Three-Way Handshake.
 
-O processo foi identificado em três etapas:
+### O que foi observado?
 
-1. **SYN** — pacote 2608: `192.168.15.8:22177 → 162.159.135.234:443`
-2. **SYN/ACK** — pacote 3131: `162.159.135.234:443 → 192.168.15.8:22177`
-3. **ACK** — pacote 3157: `192.168.15.8:22177 → 162.159.135.234:443`
+Durante a análise do tráfego, foi identificada uma comunicação entre o endereço `192.168.15.8` e o endereço `162.159.135.234`, utilizando a porta `443` no servidor e a porta `22177` no cliente.
 
-Essa sequência demonstra o estabelecimento da conexão TCP entre o cliente e o servidor.
+O estabelecimento da conexão ocorreu em três etapas:
+
+**1. SYN**
+
+`192.168.15.8:22177 → 162.159.135.234:443`
+
+O cliente envia um pacote SYN para iniciar uma conexão com o servidor.
+
+**2. SYN/ACK**
+
+`162.159.135.234:443 → 192.168.15.8:22177`
+
+O servidor responde com SYN/ACK, indicando que recebeu a solicitação e está preparado para estabelecer a conexão.
+
+**3. ACK**
+
+`192.168.15.8:22177 → 162.159.135.234:443`
+
+O cliente envia o ACK, confirmando o recebimento da resposta do servidor.
+
+Essa sequência demonstra o estabelecimento de uma conexão TCP entre o cliente e o servidor.
 
 ### Evidência
 
-![TCP Three-Way Handshake](evidencias/tcp-handshake.png)
+![Evidência do Three-Way Handshake](evidencias/tcp-handshake.png)
 
 
 ## 🔎 Análise ARP
+
+### O que é ARP?
+
+O ARP (Address Resolution Protocol) é utilizado em redes locais para descobrir qual endereço MAC está associado a determinado endereço IP.
+
+### O que foi observado?
 
 Durante a captura, foi identificado tráfego ARP utilizado para realizar a resolução de endereços na rede local.
 
 O ARP permite descobrir o endereço MAC associado a um determinado endereço IP, possibilitando a comunicação entre dispositivos dentro da rede local.
 
-Na captura, foram identificadas mensagens ARP do tipo **Request** e **Reply**, utilizadas respectivamente para solicitar e informar o endereço MAC associado a um endereço IP na rede local.
+Na captura, foi identificada uma mensagem ARP do tipo **Request**, utilizada para solicitar a identificação do dispositivo associado ao endereço IP analisado.
+
+### Request e Reply
+
+**ARP Request:** é uma solicitação enviada para descobrir qual dispositivo possui determinado endereço IP.
+
+Exemplo observado:
+
+`Who has 192.168.229.155? Tell 192.168.229.53`
+
+**ARP Reply:** é a resposta enviada pelo dispositivo que possui o endereço IP solicitado, informando seu endereço MAC.
 
 ### Evidência
 
-![Tráfego ARP](evidencias/arp.png)
+![Evidência da análise ARP](evidencias/arp.png)
 
 
 ## 🔗 Análise UDP
 
+### O que é UDP?
+
+O UDP (User Datagram Protocol) é um protocolo de transporte que permite o envio de datagramas sem estabelecer previamente uma conexão entre origem e destino.
+
+Diferentemente do TCP, o UDP não utiliza o Three-Way Handshake para iniciar a comunicação.
+
+### O que foi observado?
+
 Durante a captura de tráfego, foi identificado um pacote utilizando o protocolo UDP.
 
-O pacote analisado utilizou a porta de origem `443` e a porta de destino `58316`.
+O pacote analisado utilizou:
 
-Diferentemente do TCP, o UDP não estabelece uma conexão por meio de um Three-Way Handshake. Ele realiza o envio de datagramas sem estabelecer previamente uma conexão.
+- **Porta de origem:** `443`
+- **Porta de destino:** `58316`
+
+Na captura, o Wireshark identificou o protocolo como **User Datagram Protocol**.
+
+O pacote também apresentou **24 bytes de dados**.
+
+### TCP × UDP
+
+Uma diferença observada durante o laboratório é que o TCP estabelece uma conexão antes da comunicação, enquanto o UDP realiza o envio de datagramas sem estabelecer previamente uma conexão.
 
 ### Evidência
 
-![Tráfego UDP](evidencias/udp.png)
+![Evidência da análise UDP](evidencias/udp.png)
