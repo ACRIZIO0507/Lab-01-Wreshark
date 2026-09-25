@@ -1,4 +1,4 @@
-# Lab-01-Wreshark
+# Lab-01-Wireshark
 Laboratorio de análise de trafego de rede utilizando wireshark, com estudos de DNS, TCP, UDP, ARP
 
 # 🔐 Lab 01 — Análise de Tráfego de Rede com Wireshark
