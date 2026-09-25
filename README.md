@@ -9,6 +9,20 @@ Analisar o tráfego de rede utilizando o Wireshark, identificando protocolos e c
 
 ## 🔎 Análise DNS
 
+## O que é DNS?
+O DNS **(Domain Name System)** é responsável por traduzir nomes de domínio, como `accounts.google.com`, em endereços IP que podem ser utilizados na comunicação entre dispositivos.
+
+## O que foi observado?
+Durante a captura, foi identificada uma resposta DNS para:
+
+Domínio: accounts.google.com
+IPv4: 64.233.186.84
+Tipo: A
+
+O registro A associa um nome de domínio a um endereço IPv4.
+
+Essa análise permitiu observar na prática o processo de resolução de nomes realizado pelo DNS.
+
 Durante a captura de tráfego, foi identificada uma consulta DNS para o domínio `accounts.google.com`.
 
 A resposta DNS retornou o endereço IPv4 `64.233.186.84`, por meio de um registro do tipo `A`.
@@ -30,7 +44,7 @@ A comunicação analisada ocorreu entre o endereço `192.168.15.8` e o endereço
 O processo foi identificado em três etapas:
 
 1. **SYN** — pacote 2608: `192.168.15.8:22177 → 162.159.135.234:443`
-2. **SYN/ACK** — pacote 3130: `162.159.135.234:443 → 192.168.15.8:22177`
+2. **SYN/ACK** — pacote 3131: `162.159.135.234:443 → 192.168.15.8:22177`
 3. **ACK** — pacote 3157: `192.168.15.8:22177 → 162.159.135.234:443`
 
 Essa sequência demonstra o estabelecimento da conexão TCP entre o cliente e o servidor.
@@ -46,7 +60,7 @@ Durante a captura, foi identificado tráfego ARP utilizado para realizar a resol
 
 O ARP permite descobrir o endereço MAC associado a um determinado endereço IP, possibilitando a comunicação entre dispositivos dentro da rede local.
 
-Na captura, foi identificada uma mensagem ARP do tipo **Request**, utilizada para solicitar a identificação do dispositivo associado ao endereço IP analisado.
+Na captura, foram identificadas mensagens ARP do tipo **Request** e **Reply**, utilizadas respectivamente para solicitar e informar o endereço MAC associado a um endereço IP na rede local.
 
 ### Evidência
 
