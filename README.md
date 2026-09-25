@@ -9,19 +9,11 @@ Analisar o tráfego de rede utilizando o Wireshark, identificando protocolos e c
 
 ## 🔎 Análise DNS
 
-## O que é DNS?
-O DNS **(Domain Name System)** é responsável por traduzir nomes de domínio, como `accounts.google.com`, em endereços IP que podem ser utilizados na comunicação entre dispositivos.
+### O que é DNS?
 
-## O que foi observado?
-Durante a captura, foi identificada uma resposta DNS para:
+O DNS (Domain Name System) é responsável por traduzir nomes de domínio, como `accounts.google.com`, em endereços IP que podem ser utilizados na comunicação entre dispositivos.
 
-Domínio: accounts.google.com
-IPv4: 64.233.186.84
-Tipo: A
-
-O registro A associa um nome de domínio a um endereço IPv4.
-
-Essa análise permitiu observar na prática o processo de resolução de nomes realizado pelo DNS.
+### O que foi observado?
 
 Durante a captura de tráfego, foi identificada uma consulta DNS para o domínio `accounts.google.com`.
 
